@@ -1,5 +1,5 @@
 # Basic Usage
-json2x can be run from the command line with arguments or as a standalone executable to display its own CLI. The basic syntax for conversion is:
+json2x can be run from the command line with arguments or as a standalone executable in shell mode (REPL. The basic syntax for conversion is:
 
 `<path to JSON file> <language to convert to> <optional args>` e.g. `C:\Users\json2x\Documents\coolData.json cpp`
 
@@ -15,8 +15,10 @@ This is all you need to begin converting your JSON data into code but there is m
 | -i \<type> \<num> | The indent used for code generation (currently only supports "space" and "tab")
 | -o \<directory>  | Custom output directory. The default is the working directory
 
-# Custom Formats
+> The ```help``` command is available in either execution mode to display the above information
 
+# Custom Formats
+These are available for download alongside each release
 ## Template format
 ```
 {
@@ -33,8 +35,9 @@ This is all you need to begin converting your JSON data into code but there is m
   "array": "",
   "structStart": "",
   "structEnd": "",
-  "usingArray": "",
-  "usingString": "",
+  "usings": {
+    
+  },
   "extension": ""
 }
 ```
@@ -54,8 +57,10 @@ This is all you need to begin converting your JSON data into code but there is m
   "array": "std::vector<{}>",
   "structStart": "struct {} {{",
   "structEnd": "};",
-  "usingArray": "#include <vector>",
-  "usingString": "#include <string>",
+  "usings": {
+    "std::string": "#include <string>",
+    "std::vector": "#include <vector>"
+  },
   "extension": "h"
 }
 ```
